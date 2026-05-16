@@ -1,0 +1,59 @@
+﻿<Window x:Class="berestov.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление складом" Height="600" Width="900">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Организации -->
+        <GroupBox Header="Организации" Grid.Column="0">
+            <StackPanel>
+                <ListBox x:Name="lstOrganisations" DisplayMemberPath="Name" SelectionChanged="LstOrganisations_SelectionChanged"/>
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <Button Content="Добавить" Click="BtnAddOrganisation_Click"/>
+                    <Button Content="Редактировать" Click="BtnEditOrganisation_Click"/>
+                    <Button Content="Удалить" Click="BtnDeleteOrganisation_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Склады -->
+        <GroupBox Header="Склады" Grid.Column="1">
+            <StackPanel>
+                <ListBox x:Name="lstWarehouses" DisplayMemberPath="Name" SelectionChanged="LstWarehouses_SelectionChanged"/>
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <Button Content="Добавить" Click="BtnAddWarehouse_Click"/>
+                    <Button Content="Редактировать" Click="BtnEditWarehouse_Click"/>
+                    <Button Content="Удалить" Click="BtnDeleteWarehouse_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Товары -->
+        <GroupBox Header="Товары" Grid.Column="2">
+            <StackPanel>
+                <DataGrid x:Name="dgProducts" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="*"/>
+                        <DataGridTextColumn Header="Категория" Binding="{Binding Category}"/>
+                        <DataGridTextColumn Header="Производитель" Binding="{Binding Manufacturer}"/>
+                        <DataGridTextColumn Header="Поставщик" Binding="{Binding Supplier}"/>
+                        <DataGridTextColumn Header="Цена" Binding="{Binding Price}"/>
+                        <DataGridTextColumn Header="Остаток" Binding="{Binding Stock}"/>
+                        <DataGridTextColumn Header="Скидка %" Binding="{Binding Discount}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <Button Content="Добавить товар" Click="BtnAddProduct_Click"/>
+                    <Button Content="Редактировать" Click="BtnEditProduct_Click"/>
+                    <Button Content="Удалить" Click="BtnDeleteProduct_Click"/>
+                 
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+    </Grid>
+</Window>
